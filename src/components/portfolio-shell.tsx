@@ -253,6 +253,52 @@ function DetailBlocks({ details, modalType }: { details: string[]; modalType: Mo
   return <>{nodes}</>;
 }
 
+function SunIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
 function Flag({ code }: { code: "CA" | "BR" }) {
   return (
     <div className="relative h-[18px] w-[24px] shrink-0 overflow-hidden">
@@ -563,7 +609,15 @@ export function PortfolioShell() {
     <div className="page-shell" onClick={jumpTo}>
       <nav className="nav-rail" aria-label="Section navigation">
         <a href="#top" className="nav-rail__wordmark">
-          {profile.name}
+          <Image
+            src="/icon.png"
+            alt={`${profile.name} icon`}
+            width={20}
+            height={20}
+            priority
+            className="nav-rail__logo"
+          />
+          <span>{profile.name}</span>
         </a>
         <ul className="nav-rail__links">
           {navItems.map((item) => (
@@ -581,23 +635,35 @@ export function PortfolioShell() {
           type="button"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           className="nav-rail__theme"
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
         >
-          {theme === "dark" ? "Light" : "Dark"}
+          {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+          <span>{theme === "dark" ? "Light" : "Dark"}</span>
         </button>
       </nav>
 
       <div id="top" className="page-frame">
         <header className="nav-mobile">
           <a href="#top" className="nav-mobile__wordmark">
-            {profile.name}
+            <Image
+              src="/icon.png"
+              alt={`${profile.name} icon`}
+              width={20}
+              height={20}
+              priority
+              className="nav-mobile__logo"
+            />
+            <span>{profile.name}</span>
           </a>
           <div className="nav-mobile__actions">
             <button
               type="button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="btn btn--text"
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
-              {theme === "dark" ? "Light" : "Dark"}
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+              <span>{theme === "dark" ? "Light" : "Dark"}</span>
             </button>
           </div>
         </header>
