@@ -7,7 +7,7 @@ export default function Home() {
       fallback={
         <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
           <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 text-sm text-[var(--color-muted)]">
-            Loading portfolio...
+            Loading portfolio…
           </div>
         </div>
       }

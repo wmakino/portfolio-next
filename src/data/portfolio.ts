@@ -56,6 +56,8 @@ export const profile = {
   name: "William Makino",
   role: "Artificial Intelligence, Data Science and Economics",
   location: "Calgary, Alberta",
+  eyebrow: "Calgary, AB · from Campinas, Brazil",
+  lede: "I blend an economics background from UNICAMP with data analytics and applied AI from SAIT, working across statistical analysis and full-lifecycle machine learning.",
   imageSrc: "/images/pfp.jpg",
 };
 
@@ -66,10 +68,10 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const navItems = [
-  { label: "Skills", id: "skills" },
   { label: "Education", id: "education" },
-  { label: "Certifications", id: "certifications" },
   { label: "Projects", id: "projects" },
+  { label: "Skills", id: "skills" },
+  { label: "Certifications", id: "certifications" },
   { label: "Work", id: "work" },
   { label: "Contact", id: "contact" },
 ];
@@ -77,7 +79,7 @@ export const navItems = [
 export const skillGroups: SkillGroup[] = [
   {
     title: "Machine Learning & AI",
-    description: "Training and shipping models, from tabular baselines to LLM-backed apps.",
+    description: "Developing and evaluating models, spanning classical machine learning, computer vision, and generative AI.",
     items: [
       "Python",
       "NLP",
@@ -94,12 +96,12 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Data Analytics & Strategy",
-    description: "SQL, statistics, and BI tools for analysis and reporting.",
+    description: "Uncovering patterns, testing statistical hypotheses, and turning raw data into clear reporting dashboards.",
     items: ["SQL", "R", "Power BI", "Excel", "Statistics", "Predictive Analytics", "Time Series", "GeoPandas"],
   },
   {
     title: "Software & Cloud",
-    description: "Web apps, APIs, and the cloud pieces that host them.",
+    description: "Building the REST APIs, interfaces, and containerized cloud services needed to run applications.",
     items: [
       "FastAPI",
       "Flask",
@@ -113,7 +115,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "AI Management & Operations",
-    description: "MLflow, drift reports, and the governance work after a model ships.",
+    description: "Post-launch oversight, including live performance monitoring, drift detection, and responsible AI governance.",
     items: [
       "MLOps",
       "Model Monitoring",
@@ -144,7 +146,7 @@ export const timelineItems: TimelineItem[] = [
       dark: "/images/logos/sait_core_vertical_reverse_v2.png",
     },
     summary:
-      "One-year post-diploma at SAIT (GPA 4.0, Honours): applied AI from modeling through deployment, plus the business and management side of running AI systems in production.",
+      "Post-graduate program at SAIT covering applied machine learning from initial architecture through deployment, monitoring, and AI governance.",
     details: [
       "Overview: SAIT's Integrated Artificial Intelligence certificate is 30 credits. It starts with stats and predictive modeling, then moves into NLP, computer vision, and generative AI (LLMs, fine-tuning, prompt design, agents with memory). Governance, human-centered design, and post-launch ops sit in the same curriculum as the modeling courses.",
       "You train models, connect them to apps, and learn how to keep them running in production. Web and cloud courses cover deployment (compute, security, migration). Ethics, compliance, explainability, monitoring, tuning, and maintenance appear throughout. Governance and management classes cover the business side. The capstone is a client project with a working deliverable and a written case for it.",
@@ -186,7 +188,7 @@ export const timelineItems: TimelineItem[] = [
       light: "/images/logos/sait_core_vertical_full_colour_rgb_v2.png",
       dark: "/images/logos/sait_core_vertical_reverse_v2.png",
     },
-    summary: "24-credit program (GPA 4.0, Honours) from SQL and ETL through visualization, modeling, and a business capstone.",
+    summary: "Post-graduate curriculum spanning database architecture, statistical modeling, business intelligence reporting, and predictive analytics.",
     details: [
       "Overview: SAIT's Data Analytics post-diploma is 24 credits. Early courses cover data literacy, SQL, ETL, and statistics. Later ones add predictive modeling, BI reporting, and more advanced analytics topics.",
       "Machine learning, deep learning, and cloud/IoT land in the second semester. The capstone is an industry case where you clean messy data, analyze it, and present findings to the class.",
@@ -223,7 +225,7 @@ export const timelineItems: TimelineItem[] = [
       light: "/images/logos/unicamp_preto_v2.png",
       dark: "/images/logos/unicamp_branco_v2.png",
     },
-    summary: "Five-year BSc at UNICAMP: heavy math and econometrics with heterodox and orthodox theory.",
+    summary: "Five-year economics degree at UNICAMP with an extensive core in calculus, linear algebra, econometrics, and macroeconomic theory.",
     details: [
       "Overview: UNICAMP's Economics degree is 3,000 hours and 200 credits. Calculus, linear algebra, and econometrics take up a large share of the core. Keynesian, structuralist, and orthodox approaches run through the required coursework from the first years.",
       "Core courses span micro, macro, political economy, and Brazilian economic history. Upper years add econometrics, financial math, and dynamic models. Electives cover finance, data science, industrial org, and public policy. Capstone monograph: monetary financing during COVID.",
@@ -306,7 +308,7 @@ export const timelineItems: TimelineItem[] = [
     title: "Computing Solutions Advisor (Seasonal)",
     location: "Best Buy Canada",
     country: "CA",
-    summary: "Holiday contract in Best Buy's computing department: consultative sales during Black Friday and Boxing Day rushes.",
+    summary: "Client-facing advisor in computing systems, translating technical specs, hardware trade-offs, and OS requirements for buyers during peak retail volume.",
     details: [
       "Seasonal Computing-floor role in Calgary through the holiday rush, when several conversations were open at once.",
       "Responsibilities: ",
@@ -325,7 +327,7 @@ export const timelineItems: TimelineItem[] = [
     location: "Self Employed, Campinas",
     country: "BR",
     summary:
-      "Small electronics and PC-parts shop in Campinas: sourcing, listings, sales, shipping, and custom builds.",
+      "Independent electronics venture in Campinas managing component sourcing, e-commerce listings, client support, and custom workstation assembly.",
     details: [
       "One-person electronics and PC-parts shop in Campinas, run alongside the economics degree from 2019 to 2025.",
       "Responsibilities: ",
@@ -343,9 +345,9 @@ export const timelineItems: TimelineItem[] = [
     title: "Private Technology Coach/Tutor",
     location: "Self Employed, Campinas",
     country: "BR",
-    summary: "Private tutoring in Campinas for older adults on phones, email, Windows, and everyday digital tasks.",
+    summary: "Private technology coaching in Campinas covering smartphones, email, Windows, and everyday digital tasks.",
     details: [
-      "One-on-one digital literacy coaching for older adults in Campinas. Most clients already owned the devices.",
+      "One-on-one digital literacy and technical coaching in Campinas. Most clients already owned the devices.",
       "Responsibilities: ",
       "• Taught Windows, smartphones, email, and safe browsing, repeating steps and writing them down until the task stuck.",
       "• Walked through account setup, troubleshooting, password managers, video calls, and online banking.",
@@ -460,7 +462,7 @@ export const projectItems: ProjectItem[] = [
     category: "SAIT Integrated AI Capstone · Ava Industries",
     period: "Aug 2026",
     summary:
-      "FastAPI + Qwen labeller and HDBSCAN theme discovery for Ava Industries GitHub issues, on Azure, with Needs Human Review when Type/Workflow/Area rules break.",
+      "Automated GitHub issue labelling and topic discovery on Azure, pairing LLM classification with human-in-the-loop review for Ava Industries' backlog.",
     details: [
       "Overview: PROJ-407 Integrated AI capstone with a team of four for Ava Industries in Calgary, the company behind Ava EMR. Tagmatic labels GitHub issues for their developers, not patient charts. I owned the FastAPI labeller, prompt-side PII redaction, theme clustering, and the Qwen/Ollama labeller container on Azure. Barbara led and built PRD automation. Nehal built the RAG chatbot. Ludwig owned system architecture. GitHub Actions call the API and write labels back.",
       "Problem: 2,793 development tickets, a 98-label taxonomy, and no scalable way to triage or see related work. Hand-labelling drifted. Type, Workflow, and Area combinations broke. The list also missed themes that only show up once you cluster the backlog.",
@@ -500,7 +502,7 @@ export const projectItems: ProjectItem[] = [
     category: "DATA-440 & ARTI-404 Final Project",
     period: "Apr 2026",
     summary:
-      "Dual final project: train a credit-risk classifier with EDA and tuning, then ship it through a Flask app with a lending form, live scores, and SHAP explanations.",
+      "Credit-risk classifier deployed in a Flask web application, featuring interactive loan assessment forms and real-time SHAP explainability.",
     details: [
       "Overview: Combined DATA-440 (predictive modeling) and ARTI-404 (web development) into one deliverable: a scikit-learn credit-risk classifier behind a Flask lending app with retail and business forms, SQLite application history, and a results screen with model confidence plus feature-level explanations.",
       "Problem: Credit decisions need a score and a reason. Staff also need a form they can submit without opening a notebook.",
@@ -542,7 +544,7 @@ export const projectItems: ProjectItem[] = [
     category: "Data Analytics Capstone",
     period: "Dec 2025",
     summary:
-      "Academic capstone framed as an NRCan / ZEVIP brief (real program, fictional engagement): geospatial analysis, Monte Carlo budget runs, and demand forecasts for EV chargers across Canada.",
+      "National geospatial analysis, adoption forecasting, and Monte Carlo budget simulations for electric vehicle charging infrastructure across Canada.",
     details: [
       "Overview: PROJ-406 Data Analytics capstone with a team of five, framed as an NRCan / ZEVIP consulting brief. The client, program, and policy targets are real; the engagement itself was academic only, not contracted work. Geospatial gap maps, ZEV demand scenarios, and a $100M Monte Carlo allocation between Level 2 and DC fast chargers across Canada.",
       "Problem: Level 2 ports cost less per unit; DC fast chargers cost more but matter on highway corridors. Fleet mix (BEV vs PHEV) also changes how many public ports are needed.",
@@ -618,7 +620,7 @@ export const projectItems: ProjectItem[] = [
     category: "CE-874 Final Project",
     period: "Nov 2024",
     summary:
-      "Team project on ~795 Fortune 1000 firms: next-year revenue and rank checks with KNN, Random Forest, SVR, and MLP in Python.",
+      "Predictive modeling panel across 795 Fortune 1000 companies, evaluating non-linear algorithms against linear baselines for revenue forecasting.",
     details: [
       "Overview: CE-874 intro data science team of four. Built a 2020-2024 Fortune panel (795 companies after alignment) to predict next-year revenue from prior filings (revenue, employees, market cap, profits, assets) and to check 2025 ranking outcomes across KNN, Random Forest, SVR, and MLP.",
       "Problem: Next-year revenue and rank jump around when you only have a few years of filings. Linear regression also breaks down when revenue, employees, market cap, profits, and assets move together.",
@@ -635,7 +637,7 @@ export const projectItems: ProjectItem[] = [
     category: "CE-442 Final Project",
     period: "Jun 2023",
     summary:
-      "Econometrics paper using SARIMA and intervention analysis to measure how COVID lockdowns cut Brazil's federal tax receipts compared to the pre-pandemic trend.",
+      "Time-series intervention analysis using seasonal ARIMA to quantify the fiscal impact of COVID-19 lockdowns on Brazilian federal tax receipts.",
     details: [
       "Overview: CE-442 methods project with a team of three on monthly Brazilian federal tax receipts (arrecadação). Box-Jenkins / auto.arima pre-intervention fit, then an intervention test around the March 2020 lockdown shock.",
       "Problem: Lockdowns hit collections hard, but revenue already had a pre-2020 path. The gap to measure is pandemic shock vs underlying trend.",

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ProjectMark } from "@/components/project-marks";
 import {
@@ -101,6 +101,50 @@ function syncUrl(modal: SelectedItem) {
     url.searchParams.delete("item");
   }
   window.history.replaceState(window.history.state, "", url.toString());
+}
+
+const monthNum: Record<string, string> = {
+  Jan: "01",
+  Feb: "02",
+  Mar: "03",
+  Apr: "04",
+  May: "05",
+  Jun: "06",
+  Jul: "07",
+  Aug: "08",
+  Sep: "09",
+  Oct: "10",
+  Nov: "11",
+  Dec: "12",
+};
+
+function formatPeriod(value: string) {
+  return value.replace(
+    /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\b/g,
+    (_, month, year) => `${monthNum[month]}/${year}`,
+  );
+}
+
+/** Index of the nav section whose top has crossed `line`, or -1 above the first section. */
+function activeNavId(tops: number[], line: number, atEnd: boolean): number {
+  let current = -1;
+  for (let i = 0; i < tops.length; i++) if (tops[i] <= line) current = i;
+  // ponytail: last id wins at the scroll end so a short final section still lights up. Per-section observers if a mid-page section is shorter than the gap between the line and the bottom.
+  return atEnd && tops.length ? tops.length - 1 : current;
+}
+
+if (process.env.NODE_ENV === "development") {
+  const sample = [800, 1600, 2400];
+  if (
+    activeNavId(sample, 100, false) !== -1 ||
+    activeNavId(sample, 900, false) !== 0 ||
+    activeNavId(sample, 1700, false) !== 1 ||
+    activeNavId(sample, 100, true) !== 2 ||
+    formatPeriod("Jan 2026 - Aug 2026") !== "01/2026 - 08/2026" ||
+    formatPeriod("2024") !== "2024"
+  ) {
+    throw new Error("activeNavId");
+  }
 }
 
 function isSectionLabel(prefix: string, isBullet: boolean): boolean {
@@ -217,7 +261,7 @@ function Flag({ code }: { code: "CA" | "BR" }) {
         alt={code === "CA" ? "Canada flag" : "Brazil flag"}
         fill
         sizes="32px"
-        className="object-contain object-left"
+        className="object-contain object-right"
       />
     </div>
   );
@@ -238,10 +282,9 @@ function AccoladeBadge({
   );
 }
 
-function CertificationRow({ item, index }: { item: CertificationItem; index: number }) {
+function CertificationRow({ item }: { item: CertificationItem }) {
   return (
     <article className="cert-row">
-      <span className="index-row__num">{String(index + 1).padStart(2, "0")}</span>
       <div className="cert-row__logo">
         <Image
           src={item.logo}
@@ -255,7 +298,7 @@ function CertificationRow({ item, index }: { item: CertificationItem; index: num
       </div>
       <div className="cert-row__body">
         <div className="cert-row__meta">
-          <p className="cert-row__issued">Issued {item.issued}</p>
+          <p className="cert-row__issued">Issued {formatPeriod(item.issued)}</p>
           {item.credentialUrl ? (
             <a
               href={item.credentialUrl}
@@ -277,55 +320,62 @@ function CertificationRow({ item, index }: { item: CertificationItem; index: num
 function TimelineRow({
   item,
   theme,
-  index,
   onOpen,
 }: {
   item: TimelineItem;
   theme: "light" | "dark";
-  index: number;
   onOpen: () => void;
 }) {
   const showLogo = item.type === "education" && item.logo;
 
   return (
     <button type="button" onClick={onOpen} className="index-row">
-      <span className="index-row__num">{String(index + 1).padStart(2, "0")}</span>
       <div className="min-w-0">
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-6">
           {showLogo && item.logo ? (
-            <div className="relative mt-0.5 hidden h-11 w-11 shrink-0 sm:block">
+            <div className="relative hidden h-24 w-24 shrink-0 sm:block">
               <Image
                 src={theme === "dark" ? item.logo.dark : item.logo.light}
                 alt={item.institution ?? item.title}
                 fill
-                sizes="44px"
+                sizes="96px"
                 className="object-contain"
               />
             </div>
           ) : null}
           <div className="min-w-0 flex-1">
-            <div className="index-row__top">
-              <h3 className="index-row__title">
-                {item.title}
-                {item.accolade ? (
-                  <AccoladeBadge label={item.accolade} variant={item.accoladeVariant} />
-                ) : null}
-              </h3>
-              {item.type === "education" ? (
-                <span className="index-row__place">
-                  <span className="truncate">{item.location}</span>
-                  {item.country ? <Flag code={item.country} /> : null}
-                </span>
-              ) : (
-                <span className="index-row__place">{item.period}</span>
-              )}
-            </div>
-            {(item.institution || (item.type === "work" && item.location)) && (
-              <p className="index-row__meta">
-                {item.type === "education" ? item.period : null}
-                {item.type === "education" && item.institution ? " · " : null}
-                {item.institution ?? item.location}
-              </p>
+            {item.type === "education" ? (
+              <div className="index-row__edu">
+                <h3 className="index-row__title">
+                  {item.title}
+                  {item.accolade ? (
+                    <AccoladeBadge label={item.accolade} variant={item.accoladeVariant} />
+                  ) : null}
+                </h3>
+                <div className="index-row__aside">
+                  <span className="index-row__place">
+                    <span>{item.location}</span>
+                    {item.country ? <Flag code={item.country} /> : null}
+                  </span>
+                  <span className="index-row__when">{formatPeriod(item.period)}</span>
+                </div>
+                <p className="index-row__meta">{item.institution}</p>
+              </div>
+            ) : (
+              <>
+                <div className="index-row__top">
+                  <h3 className="index-row__title">
+                    {item.title}
+                    {item.accolade ? (
+                      <AccoladeBadge label={item.accolade} variant={item.accoladeVariant} />
+                    ) : null}
+                  </h3>
+                  <span className="index-row__place">{formatPeriod(item.period)}</span>
+                </div>
+                {(item.institution || item.location) && (
+                  <p className="index-row__meta">{item.institution ?? item.location}</p>
+                )}
+              </>
             )}
             <p className="index-row__summary">{item.summary}</p>
             <ul className="index-row__tags">
@@ -346,6 +396,7 @@ export function PortfolioShell() {
   const reduceMotion = useReducedMotion();
   const theme = useSyncExternalStore(subscribeToTheme, readThemeSnapshot, () => "dark" as const);
 
+  const [activeNav, setActiveNav] = useState("");
   const [activeModal, setActiveModal] = useState<SelectedItem>(() => modalFromSearchParams(searchParams));
   const [activeFileViewer, setActiveFileViewer] = useState<{
     title: string;
@@ -358,6 +409,34 @@ export function PortfolioShell() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  useEffect(() => {
+    const ids = navItems.map((item) => item.id);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const tops = ids.map((id) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity);
+      const atEnd =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const index = activeNavId(tops, window.innerHeight * 0.35, atEnd);
+      const next = index < 0 ? "" : ids[index];
+      startTransition(() => {
+        setActiveNav((prev) => (prev === next ? prev : next));
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (activeModal && modalScrollRef.current) modalScrollRef.current.scrollTop = 0;
@@ -466,16 +545,35 @@ export function PortfolioShell() {
     exit: { opacity: 0 },
   };
 
+  const jumpTo = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const link = (event.target as Element).closest("a");
+    if (!link || !event.currentTarget.contains(link)) return;
+    const href = link.getAttribute("href");
+    if (!href?.startsWith("#")) return;
+    const id = href.slice(1);
+    event.preventDefault();
+    const behavior = reduceMotion ? "auto" : "smooth";
+    if (id === "top") window.scrollTo({ top: 0, behavior });
+    else document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
+    if (window.location.hash !== href) history.pushState(null, "", href);
+  };
+
   return (
-    <div className="page-shell">
+    <div className="page-shell" onClick={jumpTo}>
       <nav className="nav-rail" aria-label="Section navigation">
         <a href="#top" className="nav-rail__wordmark">
           {profile.name}
         </a>
-        <ul className="nav-rail__dots">
+        <ul className="nav-rail__links">
           {navItems.map((item) => (
             <li key={item.id}>
-              <a href={`#${item.id}`} aria-label={item.label} title={item.label} />
+              <a
+                href={`#${item.id}`}
+                aria-current={activeNav === item.id ? "true" : undefined}
+              >
+                {item.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -488,7 +586,7 @@ export function PortfolioShell() {
         </button>
       </nav>
 
-      <div className="page-frame">
+      <div id="top" className="page-frame">
         <header className="nav-mobile">
           <a href="#top" className="nav-mobile__wordmark">
             {profile.name}
@@ -501,28 +599,15 @@ export function PortfolioShell() {
             >
               {theme === "dark" ? "Light" : "Dark"}
             </button>
-            <a href="#contact" className="btn btn--primary">
-              Contact
-            </a>
           </div>
         </header>
 
-        <main id="top">
+        <main>
           <section className="index-intro" aria-label="Introduction">
             <div>
               <h1 className="index-intro__name">{profile.name}</h1>
-              <p className="index-intro__eyebrow">{profile.location}</p>
-              <p className="index-intro__lede">
-                {profile.role}. Skills, education, credentials, and selected projects below. Open any
-                row for the full write-up.
-              </p>
-              <div className="index-intro__meta">
-                {socialLinks.map((link) => (
-                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label}
-                  </a>
-                ))}
-              </div>
+              <p className="index-intro__eyebrow">{profile.eyebrow}</p>
+              <p className="index-intro__lede">{profile.lede}</p>
             </div>
             <figure className="index-intro__portrait">
               <Image
@@ -546,82 +631,43 @@ export function PortfolioShell() {
             ))}
           </nav>
 
-          <section id="skills" className="section-block">
-            <header className="section-head">
-              <span className="section-head__num">01</span>
-              <h2>Skills</h2>
-              <p>Modeling, analytics, shipping, and the ops after launch.</p>
-            </header>
-            <div className="index-stack">
-              {skillGroups.map((group, index) => (
-                <div key={group.title} className="index-row index-row--static">
-                  <span className="index-row__num">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="index-row__title">{group.title}</h3>
-                    <p className="index-row__summary">{group.description}</p>
-                    <ul className="skill-items">
-                      {group.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
           <section id="education" className="section-block">
             <header className="section-head">
-              <span className="section-head__num">02</span>
               <h2>Education</h2>
+              <p>From economic theory to applied machine learning.</p>
             </header>
             <div className="index-stack">
-              {education.map((item, index) => (
+              {education.map((item) => (
                 <TimelineRow
                   key={item.slug}
                   item={item}
                   theme={theme}
-                  index={index}
                   onOpen={() => openItem("timeline", item.slug)}
                 />
               ))}
             </div>
           </section>
 
-          <section id="certifications" className="section-block">
-            <header className="section-head">
-              <span className="section-head__num">03</span>
-              <h2>Certifications</h2>
-            </header>
-            <div className="index-stack">
-              {certificationItems.map((item, index) => (
-                <CertificationRow key={item.slug} item={item} index={index} />
-              ))}
-            </div>
-          </section>
-
           <section id="projects" className="section-block">
             <header className="section-head">
-              <span className="section-head__num">04</span>
               <h2>Projects</h2>
-              <p>Open any row for write-up and files.</p>
+              <p>Applied machine learning, analytics, and prototypes.</p>
             </header>
             <div className="index-stack">
-              {projectItems.map((project, index) => (
+              {projectItems.map((project) => (
                 <button
                   key={project.slug}
                   type="button"
                   onClick={() => openItem("project", project.slug)}
                   className="index-row index-row--project"
                 >
-                  <span className="index-row__num">{String(index + 1).padStart(2, "0")}</span>
                   <figure className="index-row__thumb" aria-hidden="true">
                     <ProjectMark slug={project.slug} className="index-row__mark" />
                   </figure>
                   <div className="min-w-0">
                     <div className="index-row__top">
                       <p className="index-row__meta">{project.category}</p>
-                      <span className="index-row__place">{project.period}</span>
+                      <span className="index-row__place">{formatPeriod(project.period)}</span>
                     </div>
                     <h3 className="index-row__title">{project.title}</h3>
                     <p className="index-row__summary">{project.summary}</p>
@@ -637,18 +683,51 @@ export function PortfolioShell() {
             </div>
           </section>
 
-          <section id="work" className="section-block">
+          <section id="skills" className="section-block">
             <header className="section-head">
-              <span className="section-head__num">05</span>
-              <h2>Work</h2>
+              <h2>Skills</h2>
+              <p>Core stack across data and AI.</p>
             </header>
             <div className="index-stack">
-              {work.map((item, index) => (
+              {skillGroups.map((group) => (
+                <div key={group.title} className="index-row index-row--static">
+                  <div>
+                    <h3 className="index-row__title">{group.title}</h3>
+                    <p className="index-row__summary">{group.description}</p>
+                    <ul className="skill-items">
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="certifications" className="section-block">
+            <header className="section-head">
+              <h2>Certifications</h2>
+              <p>Cloud, analytics, and machine learning credentials.</p>
+            </header>
+            <div className="index-stack index-stack--certs">
+              {certificationItems.map((item) => (
+                <CertificationRow key={item.slug} item={item} />
+              ))}
+            </div>
+          </section>
+
+          <section id="work" className="section-block">
+            <header className="section-head">
+              <h2>Work</h2>
+              <p>Professional experience and independent ventures.</p>
+            </header>
+            <div className="index-stack">
+              {work.map((item) => (
                 <TimelineRow
                   key={item.slug}
                   item={item}
                   theme={theme}
-                  index={index}
                   onOpen={() => openItem("timeline", item.slug)}
                 />
               ))}
@@ -657,25 +736,26 @@ export function PortfolioShell() {
 
           <section id="contact" className="section-block">
             <header className="section-head">
-              <span className="section-head__num">06</span>
               <h2>Contact</h2>
             </header>
             <div className="contact-block">
-              <p>
-                Open to new work, collaborations, or a chat about data, AI, and economics.
-              </p>
-              <div className="contact-links">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--primary"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+              <div className="contact-block__top">
+                <p>
+                  Get in touch for collaborations, project discussions, or conversations around economics and AI.
+                </p>
+                <div className="contact-links">
+                  {socialLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--primary"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
               </div>
               <p className="contact-place">
                 Location
@@ -739,7 +819,7 @@ export function PortfolioShell() {
                   <div className="min-w-0">
                     <p className="cert-row__issued">
                       {currentProject
-                        ? `${currentProject.period} · ${currentProject.category}`
+                        ? `${formatPeriod(currentProject.period)} · ${currentProject.category}`
                         : currentTimeline?.location}
                     </p>
                     <h3 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">

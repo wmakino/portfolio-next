@@ -1,21 +1,36 @@
-/* Hallmark · tokens · theme: Midnight · genre: atmospheric */
+/* Hallmark · tokens · theme: custom · vibe: "high-contrast editorial glamour, satin metallic, lipstick accent"
+ * paper: oklch(96.5% 0.008 85) · accent: oklch(48% 0.20 22) · genre: atmospheric
+ * axes: light / geometric-sans / warm (scarlet) · contrast: pass (40–41)
+ */
 :root {
-  /* Cool bone day — secondary for theme toggle */
-  --color-paper: oklch(97% 0.008 250);
-  --color-paper-2: oklch(94% 0.012 250);
-  --color-paper-3: oklch(90% 0.014 248);
-  --color-ink: oklch(18% 0.02 250);
-  --color-ink-2: oklch(36% 0.018 250);
-  --color-muted: oklch(52% 0.016 250);
-  --color-rule: oklch(86% 0.012 250);
-  --color-accent: oklch(52% 0.15 42);
-  --color-accent-strong: oklch(46% 0.155 40);
-  --color-accent-ink: oklch(98% 0.01 95);
-  --color-focus: oklch(50% 0.16 42);
-  --color-honours: oklch(48% 0.12 55);
-  --color-in-progress: oklch(48% 0.1 250);
-  --color-bloom-a: oklch(55% 0.14 40 / 0.14);
-  --color-bloom-b: oklch(48% 0.12 28 / 0.1);
+  /* Cloud Dancer alabaster paper — high-contrast editorial base */
+  --color-paper: oklch(96.5% 0.008 85);
+  /* Satin Slipper warm champagne metallic elevation */
+  --color-paper-2: oklch(93.5% 0.014 78);
+  --color-paper-3: oklch(89.5% 0.020 78);
+  /* Stretch Limo charcoal black primary text */
+  --color-ink: oklch(18% 0.012 280);
+  /* Graphite secondary text */
+  --color-ink-2: oklch(38% 0.018 115);
+  /* Micron slate muted text */
+  --color-muted: oklch(40% 0.016 260);
+  /* Satin Slipper champagne hairline borders */
+  --color-rule: oklch(88% 0.016 78);
+  --color-rule-subtle: oklch(92% 0.012 78);
+  /* Scarlet Smile sultry lipstick red hero accent */
+  --color-accent: oklch(48% 0.20 22);
+  --color-accent-strong: oklch(42% 0.21 20);
+  --color-accent-ink: oklch(98% 0.008 85);
+  --color-focus: oklch(48% 0.22 22);
+  /* Bordeaux vintage wine for accolades/honours */
+  --color-honours: oklch(46% 0.12 355);
+  /* Graphite olive for in-progress status */
+  --color-in-progress: oklch(38% 0.035 115);
+  /* Dragonfly teal & Bordeaux wine ambient blooms */
+  --color-bloom-a: oklch(46% 0.08 215 / 0.12);
+  --color-bloom-b: oklch(54% 0.09 350 / 0.09);
+  --color-scrim: oklch(18% 0.012 280 / 0.72);
+  --color-shadow: oklch(18% 0.012 280 / 0.35);
 
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
@@ -35,29 +50,37 @@
   --dur-micro: 108ms;
   --dur-long: 378ms;
 
-  --radius-control: 999px;
-  --radius-media: 10px;
+  --radius-control: 3px;
+  --radius-media: 3px;
   --rule: 1px;
 
   --page-gutter: clamp(1rem, 4vw, 1.75rem);
-  --page-max: 52rem;
-  --rail-width: 3rem;
+  --page-max: 62rem;
+  --rail-width: 11.5rem;
 }
 
 html.dark {
-  --color-paper: oklch(13% 0.022 250);
-  --color-paper-2: oklch(17% 0.024 250);
-  --color-paper-3: oklch(21% 0.026 248);
-  --color-ink: oklch(93% 0.01 250);
-  --color-ink-2: oklch(78% 0.014 250);
-  --color-muted: oklch(62% 0.02 250);
-  --color-rule: oklch(28% 0.022 250);
-  --color-accent: oklch(74% 0.14 45);
-  --color-accent-strong: oklch(68% 0.145 42);
-  --color-accent-ink: oklch(14% 0.03 250);
-  --color-focus: oklch(76% 0.13 45);
-  --color-honours: oklch(82% 0.1 75);
-  --color-in-progress: oklch(78% 0.08 230);
-  --color-bloom-a: oklch(48% 0.14 42 / 0.28);
-  --color-bloom-b: oklch(42% 0.12 28 / 0.2);
+  /* Stretch Limo deep charcoal night surface */
+  --color-paper: oklch(15.5% 0.012 280);
+  /* Elevated dark graphite surfaces */
+  --color-paper-2: oklch(20% 0.014 275);
+  --color-paper-3: oklch(25% 0.018 270);
+  /* Cloud Dancer crisp alabaster text */
+  --color-ink: oklch(95% 0.008 85);
+  --color-ink-2: oklch(82% 0.016 80);
+  --color-muted: oklch(74% 0.018 78);
+  /* Dark metallic slate hairline rules */
+  --color-rule: oklch(24% 0.015 270);
+  --color-rule-subtle: oklch(20% 0.012 275);
+  /* Scarlet Smile lightened for dark contrast (WCAG > 5.5:1) */
+  --color-accent: oklch(74% 0.17 24);
+  --color-accent-strong: oklch(82% 0.15 26);
+  --color-accent-ink: oklch(16% 0.012 280);
+  --color-focus: oklch(78% 0.19 24);
+  --color-honours: oklch(78% 0.11 355);
+  --color-in-progress: oklch(74% 0.04 115);
+  --color-bloom-a: oklch(56% 0.10 215 / 0.18);
+  --color-bloom-b: oklch(52% 0.10 350 / 0.14);
+  --color-scrim: oklch(10% 0.012 280 / 0.75);
+  --color-shadow: oklch(8% 0.012 280 / 0.55);
 }

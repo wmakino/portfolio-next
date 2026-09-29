@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono, Newsreader } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-const displayFont = Inter_Tight({
+const displayFont = Newsreader({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600"],
+  style: ["normal"],
 });
 
-const bodyFont = Inter_Tight({
+const bodyFont = Geist({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -24,7 +25,7 @@ const monoFont = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "William Makino",
   description:
-    "Artificial Intelligence, Data Science and Economics portfolio built with Next.js, Tailwind CSS, and Framer Motion.",
+    "William Makino — Applied AI, data analytics, and economics portfolio featuring machine learning systems, quantitative analysis, and production software.",
 };
 
 export default function RootLayout({
