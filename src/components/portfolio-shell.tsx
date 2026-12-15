@@ -583,7 +583,7 @@ export function PortfolioShell() {
     skills: `${skillGroups.length} groups`,
     education: `${education.length} entries`,
     certifications: `${certificationItems.length} credentials`,
-    projects: `${projectItems.length} selected`,
+    projects: `${projectItems.length} projects`,
     work: `${work.length} roles`,
     contact: profile.location,
   };
@@ -607,6 +607,33 @@ export function PortfolioShell() {
     else document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
     if (window.location.hash !== href) history.pushState(null, "", href);
   };
+
+  const projectCard = (project: ProjectItem) => (
+        <button
+          key={project.slug}
+          type="button"
+          onClick={() => openItem("project", project.slug)}
+          className="index-row index-row--project"
+        >
+          <figure className="index-row__thumb" aria-hidden="true">
+            <ProjectMark slug={project.slug} className="index-row__mark" />
+          </figure>
+          <div className="min-w-0">
+            <div className="index-row__top">
+              <p className="index-row__meta">{project.category}</p>
+              <span className="index-row__place">{formatPeriod(project.period)}</span>
+            </div>
+            <h3 className="index-row__title">{project.title}</h3>
+            <p className="index-row__summary">{project.summary}</p>
+            <ul className="index-row__tags">
+              {project.tags.slice(0, 4).map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+            <span className="index-row__open">Open project →</span>
+          </div>
+        </button>
+  );
 
   return (
     <div className="page-shell" onClick={jumpTo}>
@@ -677,6 +704,10 @@ export function PortfolioShell() {
               <h1 className="index-intro__name">{profile.name}</h1>
               <p className="index-intro__eyebrow">{profile.eyebrow}</p>
               <p className="index-intro__lede">{profile.lede}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="#projects" className="btn btn--primary">View projects</a>
+                <a href="mailto:wmakino@outlook.com" className="btn btn--ghost">Email me</a>
+              </div>
             </div>
             <figure className="index-intro__portrait">
               <Image
@@ -700,6 +731,37 @@ export function PortfolioShell() {
             ))}
           </nav>
 
+          <section id="projects" className="section-block">
+            <header className="section-head">
+              <h2>Projects</h2>
+              <p>Applied machine learning, analytics, and prototypes.</p>
+            </header>
+            <div className="index-stack">
+              {projectItems.filter((project) => project.featured).map(projectCard)}
+            </div>
+            <h3 className="detail-label mt-8 mb-3">More projects</h3>
+            <div className="index-stack">
+              {projectItems.filter((project) => !project.featured).map(projectCard)}
+            </div>
+          </section>
+
+          <section id="work" className="section-block">
+            <header className="section-head">
+              <h2>Work</h2>
+              <p>Professional experience and independent ventures.</p>
+            </header>
+            <div className="index-stack">
+              {work.map((item) => (
+                <TimelineRow
+                  key={item.slug}
+                  item={item}
+                  theme={theme}
+                  onOpen={() => openItem("timeline", item.slug)}
+                />
+              ))}
+            </div>
+          </section>
+
           <section id="education" className="section-block">
             <header className="section-head">
               <h2>Education</h2>
@@ -713,41 +775,6 @@ export function PortfolioShell() {
                   theme={theme}
                   onOpen={() => openItem("timeline", item.slug)}
                 />
-              ))}
-            </div>
-          </section>
-
-          <section id="projects" className="section-block">
-            <header className="section-head">
-              <h2>Projects</h2>
-              <p>Applied machine learning, analytics, and prototypes.</p>
-            </header>
-            <div className="index-stack">
-              {projectItems.map((project) => (
-                <button
-                  key={project.slug}
-                  type="button"
-                  onClick={() => openItem("project", project.slug)}
-                  className="index-row index-row--project"
-                >
-                  <figure className="index-row__thumb" aria-hidden="true">
-                    <ProjectMark slug={project.slug} className="index-row__mark" />
-                  </figure>
-                  <div className="min-w-0">
-                    <div className="index-row__top">
-                      <p className="index-row__meta">{project.category}</p>
-                      <span className="index-row__place">{formatPeriod(project.period)}</span>
-                    </div>
-                    <h3 className="index-row__title">{project.title}</h3>
-                    <p className="index-row__summary">{project.summary}</p>
-                    <ul className="index-row__tags">
-                      {project.tags.slice(0, 4).map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                    <span className="index-row__open">Open project →</span>
-                  </div>
-                </button>
               ))}
             </div>
           </section>
@@ -786,23 +813,6 @@ export function PortfolioShell() {
             </div>
           </section>
 
-          <section id="work" className="section-block">
-            <header className="section-head">
-              <h2>Work</h2>
-              <p>Professional experience and independent ventures.</p>
-            </header>
-            <div className="index-stack">
-              {work.map((item) => (
-                <TimelineRow
-                  key={item.slug}
-                  item={item}
-                  theme={theme}
-                  onOpen={() => openItem("timeline", item.slug)}
-                />
-              ))}
-            </div>
-          </section>
-
           <section id="contact" className="section-block">
             <header className="section-head">
               <h2>Contact</h2>
@@ -810,7 +820,7 @@ export function PortfolioShell() {
             <div className="contact-block">
               <div className="contact-block__top">
                 <p>
-                  Get in touch for collaborations, project discussions, or conversations around economics and AI.
+                  I&apos;m looking for a role in data or AI. Email is the best way to reach me.
                 </p>
                 <div className="contact-links">
                   {socialLinks.map((link) => (
@@ -836,7 +846,6 @@ export function PortfolioShell() {
         </main>
 
         <footer className="foot-stmt">
-          <p className="foot-stmt__line">Build something they can trust the numbers on.</p>
           <div className="foot-stmt__meta">
             <span className="wordmark">{profile.name}</span>
             <div className="foot-stmt__links">
@@ -929,7 +938,11 @@ export function PortfolioShell() {
                   <div className="border-t border-[var(--color-rule)] pt-5">
                     <p className="detail-label mb-3">Project files</p>
                     <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                      {currentProject.files.map((file) => (
+                      {currentProject.files.map((file) => file.href.startsWith("http") ? (
+                        <a key={file.href} href={file.href} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                          {file.label}
+                        </a>
+                      ) : (
                         <button
                           key={file.href}
                           type="button"

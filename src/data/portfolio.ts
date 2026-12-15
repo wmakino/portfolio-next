@@ -36,6 +36,7 @@ export type ProjectItem = {
   summary: string;
   details: string[];
   tags: string[];
+  featured?: boolean;
   files?: Array<{
     label: string;
     href: string;
@@ -54,10 +55,10 @@ export type CertificationItem = {
 
 export const profile = {
   name: "William Makino",
-  role: "Artificial Intelligence, Data Science and Economics",
+  role: "Data and AI",
   location: "Calgary, Alberta",
-  eyebrow: "Calgary, AB · from Campinas, Brazil",
-  lede: "I blend an economics background from UNICAMP with data analytics and applied AI from SAIT, working across statistical analysis and full-lifecycle machine learning.",
+  eyebrow: "Data and AI · Calgary, AB",
+  lede: "I like hands-on work. In my economics degree at UNICAMP, that meant econometrics: build a model, test it, adjust it. It also introduced me to data science, so I went on to study data analytics and AI at SAIT. I'm looking for a role in data or AI where I can contribute and grow.",
   imageSrc: "/images/pfp.jpg",
 };
 
@@ -68,65 +69,29 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const navItems = [
-  { label: "Education", id: "education" },
   { label: "Projects", id: "projects" },
+  { label: "Work", id: "work" },
+  { label: "Education", id: "education" },
   { label: "Skills", id: "skills" },
   { label: "Certifications", id: "certifications" },
-  { label: "Work", id: "work" },
   { label: "Contact", id: "contact" },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Machine Learning & AI",
-    description: "Developing and evaluating models, spanning classical machine learning, computer vision, and generative AI.",
-    items: [
-      "Python",
-      "NLP",
-      "Computer Vision",
-      "LLMs",
-      "RAG",
-      "Embeddings",
-      "Transfer Learning",
-      "Clustering",
-      "Ensemble Methods",
-      "Explainability",
-      "Prompt Design",
-    ],
+    title: "Used in projects",
+    description: "What I have built with.",
+    items: ["Python", "LLMs", "Prompt Design", "FastAPI", "Docker", "Azure", "CI/CD", "Next.js", "Data Pipelines"],
   },
   {
-    title: "Data Analytics & Strategy",
-    description: "Uncovering patterns, testing statistical hypotheses, and turning raw data into clear reporting dashboards.",
-    items: ["SQL", "R", "Power BI", "Excel", "Statistics", "Predictive Analytics", "Time Series", "GeoPandas"],
+    title: "Analysis",
+    description: "For working with data and reporting on it.",
+    items: ["SQL", "R", "Power BI", "Excel", "Statistics"],
   },
   {
-    title: "Software & Cloud",
-    description: "Building the REST APIs, interfaces, and containerized cloud services needed to run applications.",
-    items: [
-      "FastAPI",
-      "Flask",
-      "Next.js",
-      "Azure",
-      "Docker",
-      "REST APIs",
-      "Authentication",
-      "CI/CD",
-    ],
-  },
-  {
-    title: "AI Management & Operations",
-    description: "Post-launch oversight, including live performance monitoring, drift detection, and responsible AI governance.",
-    items: [
-      "MLOps",
-      "Model Monitoring",
-      "Data Drift",
-      "Experiment Tracking",
-      "Data Governance",
-      "AI Governance",
-      "Incident Response",
-      "Human-in-the-loop",
-      "Privacy",
-    ],
+    title: "Studied at SAIT",
+    description: "Covered hands-on in classes and assignments.",
+    items: ["RAG", "Model Monitoring", "Data Drift", "AI Governance", "Incident Response", "Computer Vision"],
   },
 ];
 
@@ -229,63 +194,15 @@ export const timelineItems: TimelineItem[] = [
     details: [
       "Overview: UNICAMP's Economics degree is 3,000 hours and 200 credits. Calculus, linear algebra, and econometrics take up a large share of the core. Keynesian, structuralist, and orthodox approaches run through the required coursework from the first years.",
       "Core courses span micro, macro, political economy, and Brazilian economic history. Upper years add econometrics, financial math, and dynamic models. Electives cover finance, data science, industrial org, and public policy. Capstone monograph: monetary financing during COVID.",
-      "Semester 1: ",
-      "• CE191: General Economic History I",
+      "Relevant Courses: ",
       "• MA111: Calculus I",
-      "• CE105: Fundamentals of Economic Theory",
-      "• CE141: Accounting and Balance Sheet Analysis",
-      "• CE142: Methods of Economic Analysis I",
-      "• CE172: Introduction to Economics",
-      "Semester 2: ",
-      "• CE291: General Economic History II",
       "• ME414: Statistics for Experimentalists",
-      "• CE112: Mathematical Economics II",
-      "• CE205: Social Sciences for Economics",
-      "• CE242: Methods of Economic Analysis II",
-      "• CE262: Microeconomics I",
-      "• CE272: Social Accounting",
-      "Semester 3: ",
-      "• CE362: Microeconomics II",
-      "• CE372: Macroeconomics I",
-      "• CE391: Socioeconomic Development",
       "• CE113: Mathematical Economics III",
-      "• CE302: Law Institutions",
-      "• CE305: Political Economy I",
       "• CE323: Economic Statistics and Introduction to Econometrics",
-      "Semester 4: ",
-      "• CE462: Microeconomics III",
-      "• CE472: Macroeconomics II",
-      "• CE482: International Economics I",
-      "• CE491: Economic Formation of Brazil I",
-      "• CE342: Methods of Economic Analysis III",
-      "• CE405: Political Economy II",
       "• CE423: Econometrics I",
-      "Semester 5: ",
-      "• CE582: International Economics II",
-      "• CE591: Economic Formation of Brazil II",
-      "• CE671: Monetary Economics",
-      "• CE442: Methods of Economic Analysis IV",
-      "• CE562: Microeconomics IV",
-      "• CE572: Macroeconomics III",
-      "Semester 6: ",
-      "• CE672: Corporate Strategies and Financialization",
-      "• CE682: International Economics III",
-      "• CE791: History of Economic Thought",
-      "• CE853: Public Sector Economics",
-      "• CE592: Contemporary Brazilian Economics I",
-      "• CE625: Research Techniques",
-      "Semester 7 & 8 Core: ",
-      "• CE792: Contemporary Economic Development",
-      "• CE593: Contemporary Brazilian Economics II",
-      "• CE725: Monograph I",
-      "• CE543: Methods of Economic Analysis V",
-      "• CE825: Monograph II",
-      "Completed Electives: ",
-      "• CE841: Corporate Finance",
-      "• CE858: Behavioral Finance",
-      "• CE863: Adam Smith and Economic Liberalism",
       "• CE874: Analytical Introduction to Data Science",
       "• CE875: Computational Economics II: Advanced Software",
+      "• CE825: Monograph II",
     ],
     tags: [
       "Heterodox Economics",
@@ -446,27 +363,38 @@ export const certificationItems: CertificationItem[] = [
     issued: "Aug 2022",
     logo: "/images/logos/certs/ef-set.png",
   },
-  {
-    slug: "ielts-7-5",
-    title: "IELTS Academic 7.5",
-    issuer: "IELTS Official",
-    issued: "Feb 2018",
-    logo: "/images/logos/certs/ielts.png",
-  },
 ];
 
 export const projectItems: ProjectItem[] = [
+  {
+    slug: "thegtamap",
+    title: "The GTA Map",
+    category: "Independent Project",
+    period: "Mar 2026 - Present",
+    featured: true,
+    summary:
+      "My own interactive map and database for the GTA series, with about 27,000 visitors in the 30 days to December 14, 2026.",
+    details: [
+      "Overview: My own interactive map and database for the GTA series. An unofficial fan project, not affiliated with Rockstar Games or Take-Two.",
+      "Approach: Most of the work is data. Pin details and in-game screenshots sometimes came from different sources, and matching them was a big challenge. I build with AI agents; my part was deciding what to collect, where to get it and how to organize it.",
+      "Results: About 27,000 visitors in the 30 days to December 14, 2026.",
+      "Stack: Next.js, MapLibre, Supabase, Python, CI/CD.",
+    ],
+    tags: ["Data Pipelines", "Next.js", "MapLibre", "Supabase", "Python", "CI/CD"],
+    files: [{ label: "Visit site", href: "https://thegtamap.com", icon: "globe" }],
+  },
   {
     slug: "ticket-labeller",
     title: "Tagmatic: Ticket Labelling & Theme Discovery",
     category: "SAIT Integrated AI Capstone · Ava Industries",
     period: "Aug 2026",
+    featured: true,
     summary:
       "Automated GitHub issue labelling and topic discovery on Azure, pairing LLM classification with human-in-the-loop review for Ava Industries' backlog.",
     details: [
-      "Overview: PROJ-407 Integrated AI capstone with a team of four for Ava Industries in Calgary, the company behind Ava EMR. Tagmatic labels GitHub issues for their developers, not patient charts. I owned the FastAPI labeller, prompt-side PII redaction, theme clustering, and the Qwen/Ollama labeller container on Azure. Barbara led and built PRD automation. Nehal built the RAG chatbot. Ludwig owned system architecture. GitHub Actions call the API and write labels back.",
+      "Overview: I built the labeller for Ava Industries' GitHub issues, on a four-person capstone team. My first version put too many labels on each ticket, probably because the list was so large. I switched to Qwen, a language model, which labelled well but needed far more computing power. We sent the developers 1,000 labelled tickets, and their feedback changed the label definitions and my prompt. Barbara led and built PRD automation. Nehal built the RAG chatbot. Ludwig owned system architecture. GitHub Actions call the API and write labels back.",
       "Problem: 2,793 development tickets, a 98-label taxonomy, and no scalable way to triage or see related work. Hand-labelling drifted. Type, Workflow, and Area combinations broke. The list also missed themes that only show up once you cluster the backlog.",
-      "Approach: FastAPI asks qwen3.5:9b for structured JSON against Ava's GitHub labels. spaCy NER plus regex replace names, emails, phones, URLs, and clinic orgs in the prompt only. A JSON schema locks the reply to (Label for AI) ids. Python then keeps exactly one Type, at most one Workflow, and at most one Area. If Type is missing or extras were dropped, the Action applies Needs Human Review and nothing else. Confidence is stored and does not set the flag. Clustering is a separate job: nomic-embed-text, UMAP, leaf HDBSCAN, then TF-IDF plus LLM names with an (AI Cluster) description. ModernBERT cosine matching came first and could not enforce those counts, so we switched to a model that returns JSON.",
+      "Approach: FastAPI asks qwen3.5:9b for structured JSON against Ava's GitHub labels. spaCy NER plus regex replace names, emails, phones, URLs, and clinic orgs in the prompt only. A JSON schema locks the reply to (Label for AI) ids. Python then keeps exactly one Type, at most one Workflow, and at most one Area. If Type is missing or extras were dropped, the Action applies Needs Human Review and nothing else. Confidence is stored and does not set the flag. Clustering is a separate job: nomic-embed-text, UMAP, leaf HDBSCAN, then TF-IDF plus LLM names with an (AI Cluster) description. ModernBERT cosine matching came first and could not enforce those counts, so I switched to a model that returns JSON.",
       "Results: 2,793 open and closed issues labelled with qwen3.5:9b in about 60 minutes (1.29 s/ticket). The 4b sibling finished in 41 minutes; Azure bills T4 uptime, so the extra ~40 seconds per 100 tickets did not move the bill and we shipped 9b. Redaction hit 1,746 tickets before the prompt. Clustering found 36 themes. 63.7% of tickets landed in one; the rest stayed noise on purpose. No gold set, so review rate and self-reported confidence are not accuracy.",
       "Stack: Python, FastAPI, Ollama/Qwen 3.5 9B, spaCy, embeddings, UMAP, HDBSCAN, YAML taxonomy, Azure Container Apps, Docker, admin SPA.",
     ],
@@ -501,6 +429,7 @@ export const projectItems: ProjectItem[] = [
     title: "Credit Risk Analysis & Deployment",
     category: "DATA-440 & ARTI-404 Final Project",
     period: "Apr 2026",
+    featured: true,
     summary:
       "Credit-risk classifier deployed in a Flask web application, featuring interactive loan assessment forms and real-time SHAP explainability.",
     details: [
@@ -543,6 +472,7 @@ export const projectItems: ProjectItem[] = [
     title: "Canada EV Infrastructure",
     category: "Data Analytics Capstone",
     period: "Dec 2025",
+    featured: true,
     summary:
       "National geospatial analysis, adoption forecasting, and Monte Carlo budget simulations for electric vehicle charging infrastructure across Canada.",
     details: [

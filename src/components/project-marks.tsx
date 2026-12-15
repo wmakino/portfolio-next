@@ -1,6 +1,11 @@
 type StackIcon = { src: string; label: string };
 
 const clusters: Record<string, StackIcon[]> = {
+  thegtamap: [
+    { src: "/images/stack/nextdotjs.svg", label: "Next.js" },
+    { src: "/images/stack/python.svg", label: "Python" },
+    { src: "/images/icons/globe.svg", label: "Maps" },
+  ],
   "ticket-labeller": [
     { src: "/images/stack/python.svg", label: "Python" },
     { src: "/images/stack/fastapi.svg", label: "FastAPI" },
