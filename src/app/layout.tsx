@@ -51,6 +51,7 @@ export default function RootLayout({
       <Script
         src="https://analytics.wmakino.com/script.js"
         data-website-id="e927e61c-2364-4248-bf5e-65f46eac6318"
+        data-domains="wmakino.com"
       />
     </html>
   );

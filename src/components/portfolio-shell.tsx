@@ -22,6 +22,11 @@ type SelectedItem = { type: ModalType; slug: string } | null;
 
 const urlChangeEvent = "portfolio-url-change";
 
+/** Records a click in Umami. Does nothing if the tracker is blocked or not loaded yet. */
+function track(event: string, data?: Record<string, string>) {
+  (window as { umami?: { track: (event: string, data?: Record<string, string>) => void } }).umami?.track(event, data);
+}
+
 function subscribeToUrl(callback: () => void) {
   window.addEventListener("popstate", callback);
   window.addEventListener(urlChangeEvent, callback);
@@ -705,8 +710,8 @@ export function PortfolioShell() {
               <p className="index-intro__eyebrow">{profile.eyebrow}</p>
               <p className="index-intro__lede">{profile.lede}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href="#projects" className="btn btn--primary">View projects</a>
-                <a href="mailto:wmakino@outlook.com" className="btn btn--ghost">Email me</a>
+                <a href="#projects" onClick={() => track("View projects")} className="btn btn--primary">View projects</a>
+                <a href="mailto:wmakino@outlook.com" onClick={() => track("Contact", { via: "Email", from: "top" })} className="btn btn--ghost">Email me</a>
               </div>
             </div>
             <figure className="index-intro__portrait">
@@ -827,6 +832,7 @@ export function PortfolioShell() {
                     <a
                       key={link.label}
                       href={link.href}
+                      onClick={() => track("Contact", { via: link.label, from: "contact" })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn--primary"
@@ -939,16 +945,17 @@ export function PortfolioShell() {
                     <p className="detail-label mb-3">Project files</p>
                     <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                       {currentProject.files.map((file) => file.href.startsWith("http") ? (
-                        <a key={file.href} href={file.href} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                        <a key={file.href} href={file.href} onClick={() => track("Open file", { project: currentProject.slug, file: file.label })} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
                           {file.label}
                         </a>
                       ) : (
                         <button
                           key={file.href}
                           type="button"
-                          onClick={() =>
-                            openFile(file.href, file.label, isWebDemoFile(file))
-                          }
+                          onClick={() => {
+                            track("Open file", { project: currentProject.slug, file: file.label });
+                            openFile(file.href, file.label, isWebDemoFile(file));
+                          }}
                           className="btn btn--ghost"
                         >
                           <span
