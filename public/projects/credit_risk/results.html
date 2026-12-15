@@ -20,6 +20,9 @@
   </div>
 
   <div class="result-container">
+    <p id="demoNotice" class="status-msg" style="margin-bottom: 16px; text-align: center;" hidden>
+      Sample result: the live model is offline in this portfolio demo. The outcome comes from a simple credit-score rule.
+    </p>
     <div class="section">
       <div class="section-title">Application Status</div>
       <div class="section-body">
@@ -40,7 +43,7 @@
           </div>
           <div class="detail-item">
             <span class="detail-label">Decision Strategy</span>
-            <span class="detail-value">Predictive Risk Model V1.0</span>
+            <span class="detail-value" id="resStrategy">Predictive Risk Model V1.0</span>
           </div>
           <div class="detail-item">
             <span class="detail-label">Model Confidence</span>
@@ -90,6 +93,7 @@
           annual_gross_income: qIncome || 0,
           credit_score: qFico || ''
         });
+        if (qs('demo')) showDemoNotice();
         return;
       }
 
@@ -139,6 +143,12 @@
       }
     }
 
+    function showDemoNotice() {
+      document.getElementById('demoNotice').hidden = false;
+      document.getElementById('resStrategy').textContent = 'Sample rule (offline demo)';
+      document.getElementById('statusMsg').textContent = 'Illustrative only. No model scored this application.';
+    }
+
     function renderData(data) {
       const pred = String(data.prediction);
       const conf = parseFloat(data.confidence || 0);
@@ -178,15 +188,21 @@
 
           const item = document.createElement('div');
           item.className = 'explain-item';
+          // Feature names can arrive from the URL, so they are only ever set as text.
           item.innerHTML = `
             <div class="explain-row">
-              <span>${f.feature}${labelSuffix}</span>
-              <span class="explain-value">${(f.impact||0).toFixed(2)} pts</span>
+              <span></span>
+              <span class="explain-value"></span>
             </div>
             <div class="explain-bar">
-              <div class="explain-bar-fill" style="width: ${barWidth}%; background: ${barColor};"></div>
+              <div class="explain-bar-fill"></div>
             </div>
           `;
+          item.querySelector('span').textContent = `${f.feature}${labelSuffix}`;
+          item.querySelector('.explain-value').textContent = `${Number(f.impact || 0).toFixed(2)} pts`;
+          const fill = item.querySelector('.explain-bar-fill');
+          fill.style.width = `${Number(barWidth) || 0}%`;
+          fill.style.background = barColor;
           container.appendChild(item);
         });
       } else {

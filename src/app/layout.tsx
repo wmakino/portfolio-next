@@ -22,10 +22,16 @@ const monoFont = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+const description =
+  "William Makino — Applied AI, data analytics, and economics portfolio featuring machine learning systems, quantitative analysis, and production software.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://wmakino.com"),
   title: "William Makino",
-  description:
-    "William Makino — Applied AI, data analytics, and economics portfolio featuring machine learning systems, quantitative analysis, and production software.",
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title: "William Makino", description, url: "/", siteName: "William Makino", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

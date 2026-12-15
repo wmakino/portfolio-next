@@ -593,28 +593,34 @@
 
       try {
         const response = await submitPayload(formData);
-
-        if (response.ok) {
-          const ct = response.headers.get('content-type') || '';
-          let result;
-          if (!ct.includes('application/json')) {
-            alert('Expected JSON from /api/submit but received non-JSON response.');
-            return;
-          }
-          result = await response.json();
-          const appId = result.application_id || result.applicationId || result.id || '';
-          const explanation = encodeURIComponent(JSON.stringify(result.top_features || []));
-          const income = encodeURIComponent(formData['Annual Gross Income'] || '');
-          const fico = encodeURIComponent(formData['Credit Score'] || '');
-          window.location.href = `results.html?id=${encodeURIComponent(appId)}&prediction=${encodeURIComponent(result.prediction)}&confidence=${encodeURIComponent(result.confidence)}&explanation=${explanation}&income=${income}&fico=${fico}`;
-        } else {
-          const err = await response.json().catch(()=>({message:'unknown'}));
-          alert("Error: " + err.message);
+        const ct = response.headers.get('content-type') || '';
+        if (!response.ok || !ct.includes('application/json')) {
+          showSampleResult(formData);
+          return;
         }
+        const result = await response.json();
+        const appId = result.application_id || result.applicationId || result.id || '';
+        const explanation = encodeURIComponent(JSON.stringify(result.top_features || []));
+        const income = encodeURIComponent(formData['Annual Gross Income'] || '');
+        const fico = encodeURIComponent(formData['Credit Score'] || '');
+        window.location.href = `results.html?id=${encodeURIComponent(appId)}&prediction=${encodeURIComponent(result.prediction)}&confidence=${encodeURIComponent(result.confidence)}&explanation=${explanation}&income=${income}&fico=${fico}`;
       } catch (error) {
-        alert("Could not connect to the backend server. Check API base and CORS settings.");
+        showSampleResult(formData);
       }
     });
+
+    /** Offline portfolio fallback: a fixed rule, not the model. results.html labels it as a sample. */
+    function showSampleResult(formData) {
+      const score = Number(formData['Credit Score'] || 700);
+      const highRisk = score < 660 || formData['Prior Bankruptcy'] === 'Yes';
+      const params = new URLSearchParams({
+        demo: '1',
+        prediction: highRisk ? '1' : '0',
+        income: formData['Annual Gross Income'] || '',
+        fico: formData['Credit Score'] || '',
+      });
+      window.location.href = `results.html?${params}`;
+    }
 
     // Business submit -> API
     async function handleBusinessSubmit(e) {
