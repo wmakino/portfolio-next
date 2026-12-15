@@ -22,6 +22,14 @@ type SelectedItem = { type: ModalType; slug: string } | null;
 
 const urlChangeEvent = "portfolio-url-change";
 
+/** Seconds of on-screen time that get recorded, once each per page load. */
+const timeMarks = new Map([
+  [10, "Stayed 10s"],
+  [30, "Stayed 30s"],
+  [60, "Stayed 1 min"],
+  [180, "Stayed 3 min"],
+]);
+
 /** Records a click in Umami. Does nothing if the tracker is blocked or not loaded yet. */
 function track(event: string, data?: Record<string, string>) {
   (window as { umami?: { track: (event: string, data?: Record<string, string>) => void } }).umami?.track(event, data);
@@ -462,6 +470,17 @@ export function PortfolioShell() {
   const [activeNav, setActiveNav] = useState("");
   const search = useSyncExternalStore(subscribeToUrl, () => window.location.search, () => "");
   const activeModal = useMemo(() => modalFromSearch(search), [search]);
+
+  useEffect(() => {
+    let seconds = 0;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      seconds += 1;
+      const mark = timeMarks.get(seconds);
+      if (mark) track(mark);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
   const [activeFileViewer, setActiveFileViewer] = useState<{
     title: string;
     href: string;
