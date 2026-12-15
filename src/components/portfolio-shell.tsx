@@ -3,7 +3,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { startTransition, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
-import { useSearchParams } from "next/navigation";
 import { ProjectMark } from "@/components/project-marks";
 import {
   certificationItems,
@@ -21,7 +20,20 @@ import {
 type ModalType = "project" | "timeline";
 type SelectedItem = { type: ModalType; slug: string } | null;
 
-function modalFromSearchParams(params: { get: (key: string) => string | null }): SelectedItem {
+const urlChangeEvent = "portfolio-url-change";
+
+function subscribeToUrl(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(urlChangeEvent, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(urlChangeEvent, callback);
+  };
+}
+
+/** The open pop-up lives in the query string. The server renders with none, so the page prerenders. */
+function modalFromSearch(search: string): SelectedItem {
+  const params = new URLSearchParams(search);
   const type = params.get("type");
   const item = params.get("item");
   if ((type === "project" || type === "timeline") && item) return { type, slug: item };
@@ -101,6 +113,7 @@ function syncUrl(modal: SelectedItem) {
     url.searchParams.delete("item");
   }
   window.history.replaceState(window.history.state, "", url.toString());
+  window.dispatchEvent(new Event(urlChangeEvent));
 }
 
 const monthNum: Record<string, string> = {
@@ -438,12 +451,12 @@ function TimelineRow({
 }
 
 export function PortfolioShell() {
-  const searchParams = useSearchParams();
   const reduceMotion = useReducedMotion();
   const theme = useSyncExternalStore(subscribeToTheme, readThemeSnapshot, () => "dark" as const);
 
   const [activeNav, setActiveNav] = useState("");
-  const [activeModal, setActiveModal] = useState<SelectedItem>(() => modalFromSearchParams(searchParams));
+  const search = useSyncExternalStore(subscribeToUrl, () => window.location.search, () => "");
+  const activeModal = useMemo(() => modalFromSearch(search), [search]);
   const [activeFileViewer, setActiveFileViewer] = useState<{
     title: string;
     href: string;
@@ -548,25 +561,15 @@ export function PortfolioShell() {
       if (e.key !== "Escape") return;
       e.preventDefault();
       if (activeFileViewer) setActiveFileViewer(null);
-      else {
-        setActiveModal(null);
-        syncUrl(null);
-      }
+      else syncUrl(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [overlayOpen, activeFileViewer]);
 
-  const openItem = (type: ModalType, slug: string) => {
-    const next = { type, slug };
-    setActiveModal(next);
-    syncUrl(next);
-  };
+  const openItem = (type: ModalType, slug: string) => syncUrl({ type, slug });
 
-  const closeModal = () => {
-    setActiveModal(null);
-    syncUrl(null);
-  };
+  const closeModal = () => syncUrl(null);
 
   const openFile = (href: string, title: string, wide = false) => {
     setActiveFileViewer({ title, href, wide });
